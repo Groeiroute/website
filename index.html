@@ -22,11 +22,11 @@ body{
 .achtergrond .r2{animation-delay:.25s}
 .achtergrond .r3{animation-delay:.5s}
 .achtergrond .uit{animation-delay:1.1s}
-.achtergrond .station{fill:#36415a;stroke:rgba(255,255,255,.5);stroke-width:22;opacity:0;animation:station .9s 2.2s ease-out forwards}
+.achtergrond .station{fill:#212939;stroke:#474d5d;stroke-width:21.9;opacity:0;animation:station .9s 2.2s ease-out forwards}
 @keyframes station{to{opacity:1}}
 @keyframes teken{to{stroke-dashoffset:0}}
 
-.midden{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:op 1.2s .3s ease-out both}
+.midden{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:op 1.2s .3s ease-out both}
 @keyframes op{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .logo{width:min(132px,30vw);height:auto;display:block;margin:0 auto 22px}
 .woordmerk{font-weight:600;font-size:clamp(44px,9vw,84px);line-height:1;letter-spacing:-.02em;margin:0}
@@ -46,11 +46,11 @@ body{
 </head>
 <body>
 <svg class="achtergrond" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <path d="M-80 180H620L940 500H1120" stroke="#3fb3c4"/>
-  <path class="r2" d="M-80 500H1120" stroke="#f08a24"/>
-  <path class="r3" d="M-80 820H620L940 500H1120" stroke="#f5c842"/>
-  <path class="uit" d="M1240 500H1300L1720 80" stroke="#ffffff"/>
-  <rect class="station" x="1100" y="440" width="160" height="120" rx="60"/>
+  <path d="M-80 180H620L940 500H1160" stroke="#3fb3c4"/>
+  <path class="r2" d="M-80 500H1160" stroke="#f08a24"/>
+  <path class="r3" d="M-80 820H620L940 500H1160" stroke="#f5c842"/>
+  <path class="uit" d="M1214 500H1258L1800 -42" stroke="#ffffff"/>
+  <rect class="station" x="1131.4" y="453.8" width="97.2" height="92.4" rx="46.2"/>
 </svg>
 
 <main class="midden">
