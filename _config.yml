@@ -1,0 +1,13 @@
+# Instellingen voor groeiroute.eu
+#
+# modus: binnenkort  -> bezoekers zien de binnenkort-pagina
+# modus: live        -> bezoekers zien de landingspagina
+#
+# Verander alleen het woord achter "modus:" en klik op "Commit changes".
+# Binnen een minuut of twee staat de juiste pagina online.
+# De landingspagina is altijd te bekijken op groeiroute.eu/voorbeeld/
+modus: binnenkort
+
+title: Groeiroute
+include: [".well-known"]
+exclude: [README.md]

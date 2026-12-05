@@ -1,9 +1,21 @@
 # groeiroute.eu
 
-Tijdelijke binnenkort-pagina voor Groeiroute, het leerlingportret voor de ISK.
+Website van Groeiroute, het leerlingportret voor de ISK. Gepubliceerd met GitHub Pages (Jekyll) vanaf `main`.
 
-- `index.html`: de pagina (geen cookies, geen tracking, geen externe verzoeken)
-- `fonts/`: Lexend, meegeleverd zodat er niets bij Google wordt opgehaald
-- `CNAME`: koppelt GitHub Pages aan groeiroute.eu
+## Binnenkort of live
 
-Gepubliceerd met GitHub Pages vanaf de branch `main`.
+In `_config.yml` staat `modus: binnenkort` of `modus: live`.
+
+- `binnenkort`: bezoekers zien alleen het logo en "Binnenkort". Het slotje rechtsonder leidt naar deze instelling.
+- `live`: bezoekers zien de landingspagina.
+
+De landingspagina is altijd te bekijken op `/voorbeeld/` (niet vindbaar voor zoekmachines).
+
+## Bestanden
+
+- `_includes/binnenkort.html` en `_includes/landing.html`: de twee startpagina's
+- `privacy/`, `toegankelijkheid/`, `beveiliging/`, `voorwaarden/`: de verklaringen
+- `css/site.css`, `fonts/`: huisstijl, lettertypen meegeleverd (geen verzoeken naar Google)
+- `.well-known/security.txt`: contact voor beveiligingsmeldingen
+
+Geen cookies, geen tracking, geen externe verzoeken.

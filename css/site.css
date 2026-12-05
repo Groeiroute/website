@@ -1,0 +1,169 @@
+/* Huisstijl Groeiroute: de lijnenkaart. Lettertypen meegeleverd, geen externe verzoeken. */
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(/fonts/Inter-400.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(/fonts/Inter-500.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(/fonts/Inter-600.woff2) format("woff2")}
+@font-face{font-family:"Lexend";font-weight:500;font-display:swap;src:url(/fonts/Lexend-500.woff2) format("woff2")}
+@font-face{font-family:"Lexend";font-weight:600;font-display:swap;src:url(/fonts/Lexend-600.woff2) format("woff2")}
+
+:root{
+  --route-1:#1f7a8c;--route-1-donker:#16596a;--route-1-licht:#e3f1f3;--route-1-op-donker:#3fb3c4;
+  --route-2:#f08a24;--route-2-licht:#fdf0e3;--route-3:#f5c842;--route-3-licht:#fdf6dc;
+  --inkt:#1d2433;--inkt-zacht:#3d4555;--grijs:#5a6273;--lijn:#d5d9e0;--lijn-zacht:#e3e6eb;
+  --achtergrond:#f6f7f9;--wit:#fff;--nacht:#1d2433;--nacht-vlak:#2a3346;--nacht-tekst:#c9cfd9;
+  --kop:"Lexend",system-ui,sans-serif;--tekst:"Inter",system-ui,sans-serif;
+  --schaduw:0 1px 2px rgba(29,36,51,.06),0 8px 28px rgba(29,36,51,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--achtergrond);color:var(--inkt);font:17px/1.65 var(--tekst);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--route-1);text-underline-offset:3px}
+a:hover{color:var(--route-1-donker)}
+:focus-visible{outline:3px solid var(--route-2);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--kop);font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0 0 1em}
+.binnen{width:100%;max-width:1160px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px}
+.visueel-verborgen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.overslaan{position:absolute;left:12px;top:-60px;background:var(--wit);padding:10px 14px;border-radius:8px;z-index:20}
+.overslaan:focus{top:12px}
+
+/* Kopbalk */
+.kopbalk{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn-zacht)}
+.kopbalk .binnen{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--inkt)}
+.logo svg{width:44px;height:auto}
+.woordmerk{font:600 24px/1 var(--kop);letter-spacing:-.02em}
+.woordmerk b{font-weight:600;color:var(--route-1)}
+.menu{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15px}
+.menu a{color:var(--inkt-zacht);text-decoration:none}
+.menu a:hover{color:var(--route-1)}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:12px;font:600 15px/1 var(--tekst);text-decoration:none;transition:background .15s}
+.knop-primair{background:var(--route-1);color:var(--wit)}
+.knop-primair:hover{background:var(--route-1-donker);color:var(--wit)}
+.knop-secundair{background:var(--wit);color:var(--inkt);border:1px solid var(--lijn)}
+.knop-secundair:hover{color:var(--inkt);border-color:var(--grijs)}
+.menu .knop{color:var(--wit)}
+
+/* Held */
+.held{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:88px}
+.status{display:inline-flex;align-items:center;gap:9px;background:var(--wit);border:1px solid var(--lijn-zacht);border-radius:999px;padding:6px 14px 6px 10px;font:500 14px/1.2 var(--tekst);color:var(--inkt-zacht)}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--route-2);box-shadow:0 0 0 4px var(--route-2-licht)}
+.held h1{font-size:clamp(36px,4.8vw,56px);margin:22px 0 20px}
+.held h1 span{color:var(--route-1)}
+.intro{font-size:19px;color:var(--inkt-zacht);max-width:34em}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.kaart{background:var(--wit);border-radius:20px;padding:28px 24px;box-shadow:var(--schaduw)}
+.routekaart .lijn{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.puls{transform-box:fill-box;transform-origin:center;animation:puls 2.4s ease-out infinite}
+@keyframes puls{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+
+/* Secties */
+.sectie{padding-top:88px;padding-bottom:88px;break-inside:avoid}
+.sectie-wit{background:var(--wit)}
+.sectiekop{max-width:44em;margin-bottom:44px}
+.sectiekop .bovenkop{font:600 14px/1 var(--tekst);letter-spacing:.08em;text-transform:uppercase;color:var(--route-1);margin-bottom:14px}
+.sectiekop h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.sectiekop p{color:var(--inkt-zacht);font-size:18px;margin:0}
+
+/* Haltes */
+.haltes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+.haltes::before{content:"";position:absolute;left:25px;right:calc((100% - 72px) / 5 - 26px);top:21px;height:8px;border-radius:4px;background:var(--route-2)}
+.haltes li{position:relative;break-inside:avoid}
+.haltes .stip{width:50px;height:50px;border-radius:50%;background:var(--wit);border:6px solid var(--inkt);display:grid;place-items:center;font:600 16px/1 var(--kop);margin-bottom:18px;position:relative}
+/* Het laatste station heeft de vorm van het station in het logo: 40 x 38, rand 9 */
+.haltes li:last-child .stip{width:53px;height:50px;border-width:12px;border-radius:25px}
+.haltes h3{font-size:19px;margin-bottom:8px}
+.haltes p{color:var(--inkt-zacht);font-size:15.5px;margin:0}
+
+/* Rasters */
+.raster{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.blok{background:var(--achtergrond);border-radius:16px;padding:26px 24px 22px;border-top:5px solid var(--kleur,var(--route-1));break-inside:avoid}
+.sectie:not(.sectie-wit) .blok{background:var(--wit)}
+.blok h3{font-size:19px;margin-bottom:8px}
+.blok p{color:var(--inkt-zacht);font-size:16px;margin:0}
+.rollen{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.rollen li{background:var(--wit);border-radius:14px;padding:20px 18px;box-shadow:var(--schaduw);break-inside:avoid}
+.rollen b{display:block;font:600 17px/1.3 var(--kop);margin-bottom:6px}
+.rollen span{color:var(--inkt-zacht);font-size:15px;line-height:1.5}
+
+/* Privacyband */
+.band{background:var(--nacht);color:var(--nacht-tekst)}
+.band .sectiekop h2{color:var(--wit)}
+.band .sectiekop p{color:var(--nacht-tekst)}
+.band .bovenkop{color:var(--route-1-op-donker)!important}
+.afspraken{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 40px}
+.afspraken li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;break-inside:avoid}
+.afspraken svg{width:28px;height:28px;margin-top:2px}
+.afspraken b{display:block;color:var(--wit);font:600 17px/1.35 var(--kop);margin-bottom:4px}
+.band a{color:var(--route-1-op-donker)}
+.band a:hover{color:var(--wit)}
+
+/* Prijs */
+.prijs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prijs .blok h3{font-size:21px}
+.prijs ul{margin:12px 0 0;padding-left:20px;color:var(--inkt-zacht);font-size:15.5px}
+.prijs li{margin-bottom:4px}
+.notitie{margin-top:24px;color:var(--grijs);font-size:15px}
+
+/* Contact */
+.sectie-contact{padding-top:0}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:32px;background:var(--wit);border-radius:20px;padding:40px;box-shadow:var(--schaduw);break-inside:avoid}
+.contact h2{font-size:30px;margin-bottom:10px}
+.contact p{color:var(--inkt-zacht);margin:0;max-width:38em}
+
+/* Voet */
+.voet{background:var(--nacht);color:var(--nacht-tekst);font-size:15px;padding-top:48px;padding-bottom:36px}
+.voet .binnen{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.voet h2{font:600 15px/1.3 var(--tekst);color:var(--wit);margin-bottom:12px}
+.voet ul{list-style:none;margin:0;padding:0}
+.voet li{margin-bottom:8px}
+.voet a{color:var(--nacht-tekst);text-decoration:none}
+.voet a:hover{color:var(--wit);text-decoration:underline}
+.voet .logo{color:var(--wit);margin-bottom:14px}
+.voet .logo b{color:var(--route-1-op-donker)}
+.voet .klein{grid-column:1/-1;border-top:1px solid #2f3850;padding-top:20px;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px}
+
+/* Verklaringen */
+.verklaring{max-width:780px;padding-top:56px;padding-bottom:96px}
+.verklaring h1{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.verklaring .bijgewerkt{color:var(--grijs);font-size:15px;margin-bottom:32px}
+.verklaring section{break-inside:avoid;margin-top:36px}
+.verklaring h2{font-size:23px;margin-bottom:12px}
+.verklaring h3{font-size:18px;margin:20px 0 8px}
+.verklaring ul,.verklaring ol{padding-left:22px;margin:0 0 1em}
+.verklaring li{margin-bottom:6px}
+.verklaring table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15.5px;background:var(--wit);border-radius:12px;overflow:hidden}
+.verklaring th,.verklaring td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--lijn-zacht)}
+.verklaring th{font-weight:600;background:var(--route-1-licht)}
+.melding{background:var(--route-2-licht);border-left:5px solid var(--route-2);border-radius:10px;padding:14px 18px;margin-bottom:28px}
+.melding p{margin:0}
+
+@media (max-width:980px){
+  .held{grid-template-columns:1fr;padding-top:36px}
+  .haltes{grid-template-columns:1fr;gap:22px}
+  .haltes::before{display:none}
+  .haltes li:not(:last-child)::after{content:"";position:absolute;left:21px;top:25px;bottom:-47px;width:8px;background:var(--route-2)}
+  .haltes .stip{z-index:1}
+  .haltes li{display:grid;grid-template-columns:66px 1fr;gap:0 16px}
+  .haltes .stip{margin:0}
+  .raster,.prijs{grid-template-columns:1fr}
+  .rollen{grid-template-columns:1fr 1fr}
+  .afspraken{grid-template-columns:1fr}
+  .contact{flex-direction:column;align-items:flex-start;padding:28px}
+  .voet .binnen{grid-template-columns:1fr}
+  .menu a:not(.knop){display:none}
+}
+@media (prefers-reduced-motion:reduce){.puls{animation:none;opacity:0}html{scroll-behavior:auto}}
+
+/* Afdrukken: elke sectie heel op één pagina, met paginanummers */
+@media print{
+  @page{margin:18mm 16mm 20mm;@bottom-right{content:"Pagina " counter(page) " van " counter(pages);font:10pt "Inter",sans-serif;color:#5a6273}}
+  body{background:#fff;font-size:11pt}
+  .kopbalk{position:static;backdrop-filter:none}
+  .menu,.overslaan,.knoppen{display:none}
+  .band,.voet{background:#fff;color:var(--inkt)}
+  .band .sectiekop h2,.afspraken b,.voet h2{color:var(--inkt)}
+  .sectie{padding-top:24px;padding-bottom:24px}
+  section,.blok,.haltes li,.rollen li,.afspraken li,.contact{break-inside:avoid}
+  h2,h3{break-after:avoid}
+}

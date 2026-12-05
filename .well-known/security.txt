@@ -1,0 +1,5 @@
+Contact: mailto:info@groeiroute.eu
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://groeiroute.eu/.well-known/security.txt
+Policy: https://groeiroute.eu/beveiliging/
