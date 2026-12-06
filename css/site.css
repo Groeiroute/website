@@ -43,6 +43,7 @@ p{margin:0 0 1em}
 .knop-secundair{background:var(--wit);color:var(--inkt);border:1px solid var(--lijn)}
 .knop-secundair:hover{color:var(--inkt);border-color:var(--grijs)}
 .menu .knop{color:var(--wit)}
+.menu .knop-secundair,.menu .knop-secundair:hover{color:var(--inkt)}
 
 /* Held */
 .held{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:88px}

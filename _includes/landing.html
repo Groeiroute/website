@@ -21,6 +21,7 @@
       <a href="/#privacy">Privacy</a>
       <a href="/#prijs">Prijs</a>
       <a class="knop knop-primair" href="/#contact">Contact</a>
+      {% if site.app_online or include.voorbeeld %}<a class="knop knop-secundair" href="{{ site.app_adres }}">Inloggen</a>{% endif %}
     </nav>
   </div>
 </header>

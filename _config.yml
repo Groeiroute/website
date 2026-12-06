@@ -8,6 +8,12 @@
 # De landingspagina is altijd te bekijken op groeiroute.eu/voorbeeld/
 modus: binnenkort
 
+# app_online: false  -> de knop "Inloggen" is nog verborgen
+# app_online: true   -> de knop "Inloggen" staat op de website en gaat naar de app
+# Zet dit pas op true als de app op app.groeiroute.eu draait.
+app_online: false
+app_adres: https://app.groeiroute.eu
+
 title: Groeiroute
 include: [".well-known"]
 exclude: [README.md]
